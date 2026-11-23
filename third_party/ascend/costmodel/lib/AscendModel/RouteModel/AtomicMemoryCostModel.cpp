@@ -76,8 +76,14 @@ bool accumulateAtomicWorkload(StageResourceCycles &resources,
       atomic.logicalElements / singleProgramRate;
   const double contention =
       atomic.contentionUnknown ? atomicRate.unknownContentionMultiplier : 1.0;
-  resources.atomic += base * contention;
-  resources.singlePhysicalProgramAtomic += singleProgramBase * contention;
+  // Cross-program atomic serialization: extra traffic per additional physical
+  // program, proportional to this program's atomic element count.
+  const double serialization =
+      static_cast<double>(std::max<int64_t>(0, atomic.physicalProgramCount - 1)) *
+      atomic.logicalElements * atomicRate.perPhysicalProgramElementCycles;
+  resources.atomic += (base + serialization) * contention;
+  resources.singlePhysicalProgramAtomic +=
+      (singleProgramBase + serialization) * contention;
   resources.hasSinglePhysicalProgramAtomicRate |=
       atomicRate.singlePhysicalProgramLogicalElementsPerCycle > 0.0;
   if (atomic.resultUsed) {

@@ -3545,6 +3545,9 @@ llvm::Error StageWorkloadAnalysis::analyze(
           root, work, semanticRootEntryMultiplicity(root),
           fallbackLoopTripCount, stage.features, logicalProgramCountHint, {},
           false, &stage.reductionContributions, memoryPatterns);
+    for (auto &atomicWorkload : work.atomicWorkloads)
+      atomicWorkload.physicalProgramCount =
+          std::max<int64_t>(0, logicalProgramCountHint);
     StageWorkload external;
     external.paysKernelSetup = work.paysKernelSetup;
     // Ordinary fitted reductions remove only pure combine work; their external
