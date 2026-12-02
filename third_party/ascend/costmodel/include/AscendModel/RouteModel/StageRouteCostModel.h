@@ -279,6 +279,9 @@ struct AtomicWorkload {
   /// cross-program atomic serialization).
   int64_t physicalProgramCount = 0;
   double provenContiguousRunWidth = 0.0;
+  /// Static fraction of lanes that actually execute the atomic (mask density).
+  /// 1.0 when unmasked or the mask is statically all-true.
+  double activeElementRatio = 1.0;
   bool resultUsed = false;
   bool addressDependsOnLoadedIndex = false;
   bool contentionUnknown = true;

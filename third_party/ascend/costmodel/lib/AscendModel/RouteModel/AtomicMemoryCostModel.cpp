@@ -61,26 +61,30 @@ bool accumulateAtomicWorkload(StageResourceCycles &resources,
     return false;
 
   const StageAtomicRate &atomicRate = rate->second;
+  // Only the lanes that actually execute issue the atomic; static mask density
+  // (unmasked = 1.0) scales the element count used for pricing.
+  const double elements =
+      atomic.logicalElements * atomic.activeElementRatio;
   const double linearBase =
       atomic.logicalOperationInstances * atomicRate.operationStartupCycles +
-      atomic.logicalElements / atomicRate.logicalElementsPerCycle;
+      elements / atomicRate.logicalElementsPerCycle;
   const double base =
       interpolateAtomicBody(atomicRate.bodySystemCyclesByLogicalElements,
-                            atomic.logicalElements, linearBase);
+                            elements, linearBase);
   const double singleProgramRate =
       atomicRate.singlePhysicalProgramLogicalElementsPerCycle > 0.0
           ? atomicRate.singlePhysicalProgramLogicalElementsPerCycle
           : atomicRate.logicalElementsPerCycle;
   const double singleProgramBase =
       atomic.logicalOperationInstances * atomicRate.operationStartupCycles +
-      atomic.logicalElements / singleProgramRate;
+      elements / singleProgramRate;
   const double contention =
       atomic.contentionUnknown ? atomicRate.unknownContentionMultiplier : 1.0;
   // Cross-program atomic serialization: extra traffic per additional physical
   // program, proportional to this program's atomic element count.
   const double serialization =
       static_cast<double>(std::max<int64_t>(0, atomic.physicalProgramCount - 1)) *
-      atomic.logicalElements * atomicRate.perPhysicalProgramElementCycles;
+      elements * atomicRate.perPhysicalProgramElementCycles;
   resources.atomic += (base + serialization) * contention;
   resources.singlePhysicalProgramAtomic +=
       (singleProgramBase + serialization) * contention;
@@ -98,7 +102,7 @@ bool accumulateAtomicWorkload(StageResourceCycles &resources,
       const StageAtomicRate &used = usedRate->second;
       const double delta =
           atomic.logicalOperationInstances * used.operationStartupCycles +
-          atomic.logicalElements / used.logicalElementsPerCycle;
+          elements / used.logicalElementsPerCycle;
       resources.atomic += delta * contention;
       resources.singlePhysicalProgramAtomic += delta * contention;
     } else {

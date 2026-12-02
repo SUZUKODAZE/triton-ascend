@@ -871,7 +871,9 @@ static std::string getAtomicEnumName(Operation *operation,
   return names[value.getInt()].str();
 }
 
-static AtomicWorkload getAtomicWorkload(Operation *operation) {
+static AtomicWorkload
+getAtomicWorkload(Operation *operation,
+                  const StageMemoryPatternAnalysis *memoryPatterns) {
   static const llvm::StringRef rmwNames[] = {"",     "and",  "or",  "xor",
                                              "add",  "fadd", "max", "min",
                                              "umax", "umin", "exch"};
@@ -896,12 +898,13 @@ static AtomicWorkload getAtomicWorkload(Operation *operation) {
   atomic.resultUsed =
       operation->getNumResults() > 0 && !operation->getResult(0).use_empty();
   atomic.addressDependsOnLoadedIndex =
-      isLoadedIndexDependentMemoryOp(operation);
+      isIndirectMemoryOperation(operation, memoryPatterns);
   if (operation->getNumOperands() > 0 && value) {
     const StageMemoryAccess access = describeMemoryAccess(
         operation, operation->getOperand(0), value.getType(), /*store=*/true);
     atomic.provenContiguousRunWidth =
         static_cast<double>(access.provenContiguousElements());
+    atomic.activeElementRatio = access.activeElementRatio;
   }
   atomic.contentionUnknown = true;
   return atomic;
@@ -1172,7 +1175,8 @@ static void accumulateOneOperation(
     return;
   }
   if (name.starts_with("tt.atomic")) {
-    work.atomicWorkloads.push_back(getAtomicWorkload(operation));
+    work.atomicWorkloads.push_back(
+        getAtomicWorkload(operation, memoryPatterns));
     return;
   }
   if (isDotOperationName(name)) {
