@@ -3,6 +3,9 @@
 add_compile_definitions(
   TRITON_ASCEND_SIMD_SIMT_PROFILE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../../profiles/simd_simt/ascend_950pr_simd_simt_v1.json"
 )
+add_compile_definitions(
+  TRITON_ASCEND_ATOMIC_INDIRECT_PROFILE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../../profiles/atomic_indirect/ascend_950pr_v1.json"
+)
 
 add_mlir_library(AscendModelRouteModel
   ../Analysis/SimtAnchorAnalysis.cpp
@@ -19,6 +22,7 @@ add_mlir_library(AscendModelRouteModel
   StageCostModels.cpp
   AtomicMemoryCostModel.cpp
   Models/IndirectGatherMemoryCostModel.cpp
+  Models/IndirectAtomicCostModel.cpp
   Models/IndirectMemoryChainCostModel.cpp
   Models/StridedShortCostModel.cpp
   Models/StridedWideCostModel.cpp

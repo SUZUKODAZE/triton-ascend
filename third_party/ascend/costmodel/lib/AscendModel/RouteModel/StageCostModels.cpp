@@ -1378,7 +1378,8 @@ mapWorkload(const LogicalStage &stage, const StageModeProfile &profile,
   if (work.scalarStoreCount > 0.0)
     resources.store +=
         simd ? mte3ScalarStoreCycles(profile) : simtUniformStoreCycles(profile);
-  accumulateAtomicWorkloads(resources, work.atomicWorkloads, profile);
+  accumulateAtomicWorkloads(resources, work.atomicWorkloads, profile,
+                            work.addressPatterns, mode, superblockFactor);
   const SegmentedSimdInstructionSummary segmented =
       summarizeSegmentedSimdInstructions(work, profile.vectorWidthBits);
   for (const auto &[name, counts] : work.operationCounts) {

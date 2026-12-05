@@ -17,14 +17,18 @@ namespace mlir::ascend {
 
 /// Price one atomic workload into `resources`. Returns false when no profile
 /// slot matches, leaving the workload unpriced.
-bool accumulateAtomicWorkload(StageResourceCycles &resources,
-                              const AtomicWorkload &atomic,
-                              const StageModeProfile &profile);
+bool accumulateAtomicWorkload(
+    StageResourceCycles &resources, const AtomicWorkload &atomic,
+    const StageModeProfile &profile,
+    llvm::ArrayRef<AddressPatternSummary> addressPatterns = {},
+    StageMode mode = StageMode::SIMD, int64_t superblockFactor = 1);
 
 /// Price every atomic workload of a stage into `resources`.
-void accumulateAtomicWorkloads(StageResourceCycles &resources,
-                               llvm::ArrayRef<AtomicWorkload> atomics,
-                               const StageModeProfile &profile);
+void accumulateAtomicWorkloads(
+    StageResourceCycles &resources, llvm::ArrayRef<AtomicWorkload> atomics,
+    const StageModeProfile &profile,
+    llvm::ArrayRef<AddressPatternSummary> addressPatterns = {},
+    StageMode mode = StageMode::SIMD, int64_t superblockFactor = 1);
 
 } // namespace mlir::ascend
 

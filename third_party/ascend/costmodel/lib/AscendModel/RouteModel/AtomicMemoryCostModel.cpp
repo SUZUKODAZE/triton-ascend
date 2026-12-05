@@ -2,6 +2,8 @@
 
 #include "AscendModel/RouteModel/AtomicMemoryCostModel.h"
 
+#include "AscendModel/RouteModel/Models/IndirectAtomicCostModel.h"
+
 #include "llvm/ADT/StringRef.h"
 
 #include <cstdint>
@@ -37,9 +39,20 @@ double interpolateAtomicBody(const std::map<int64_t, double> &curve,
 
 } // namespace
 
-bool accumulateAtomicWorkload(StageResourceCycles &resources,
-                              const AtomicWorkload &atomic,
-                              const StageModeProfile &profile) {
+bool accumulateAtomicWorkload(
+    StageResourceCycles &resources, const AtomicWorkload &atomic,
+    const StageModeProfile &profile,
+    llvm::ArrayRef<AddressPatternSummary> addressPatterns, StageMode mode,
+    int64_t superblockFactor) {
+  // Indirect (loaded_index) atomics have their own per-element model. When it
+  // declines (nullopt), fall through to the legacy pricing below.
+  if (atomic.addressDependsOnLoadedIndex) {
+    if (auto indirect = IndirectAtomicCostModel::cost(
+            atomic, addressPatterns, mode, superblockFactor, profile)) {
+      resources.atomic += *indirect;
+      return true;
+    }
+  }
   // The address class selects the slot. GM bitwise atomics have no native
   // hardware instruction: the HIVM normalization expands and/or/xor into a
   // locked read-modify-write, so the measured rate already carries that cost
@@ -115,9 +128,11 @@ bool accumulateAtomicWorkload(StageResourceCycles &resources,
   return true;
 }
 
-void accumulateAtomicWorkloads(StageResourceCycles &resources,
-                               llvm::ArrayRef<AtomicWorkload> atomics,
-                               const StageModeProfile &profile) {
+void accumulateAtomicWorkloads(
+    StageResourceCycles &resources, llvm::ArrayRef<AtomicWorkload> atomics,
+    const StageModeProfile &profile,
+    llvm::ArrayRef<AddressPatternSummary> addressPatterns, StageMode mode,
+    int64_t superblockFactor) {
   // A float min/max atomic is lowered by Triton into a signed/unsigned integer
   // pair (max+umax or min+umin) that touches the same addresses. The target
   // executes it as one float atomic, so price the pair as a single f32 atomic
@@ -155,14 +170,16 @@ void accumulateAtomicWorkloads(StageResourceCycles &resources,
       }
     }
     if (partner == count) {
-      accumulateAtomicWorkload(resources, a, profile);
+      accumulateAtomicWorkload(resources, a, profile, addressPatterns, mode,
+                               superblockFactor);
       consumed[i] = true;
       continue;
     }
     AtomicWorkload fused = a;
     fused.kind = isSigned(a.kind) ? a.kind : atomics[partner].kind;
     fused.dataType = "f32";
-    accumulateAtomicWorkload(resources, fused, profile);
+    accumulateAtomicWorkload(resources, fused, profile, addressPatterns, mode,
+                             superblockFactor);
     consumed[i] = true;
     consumed[partner] = true;
   }

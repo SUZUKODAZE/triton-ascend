@@ -1,0 +1,713 @@
+{
+    "schema_version":  1,
+    "unit":  "system_cycle",
+    "target":  "Ascend950PR",
+    "description":  "Indirect (loaded_index) atomic pricing parameters. Source: committed SIMT atomic_memory loaded_index slots (PR#3005 calibration) + discrete_guard cross-check. Seed of IndirectAtomicCostModel; independent sub-table referenced from the central simd_simt profile as atomic_indirect_profile.",
+    "parameters":  {
+                       "default":  {
+                                       "logical_elements_per_system_cycle":  4096,
+                                       "operation_startup_system_cycles":  0,
+                                       "result_dependency_system_cycles":  470,
+                                       "unknown_contention_multiplier":  1
+                                   },
+                       "per_elem_ind":  {
+                                            "and":  {
+                                                        "i64":  {
+                                                                    "logical_elements_per_system_cycle":  0.07036434,
+                                                                    "operation_startup_system_cycles":  3036.0,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "Bitwise loaded_index atomic sweep on Ascend950PR, 56 programs. and/or/xor lower to the locked read-modify-write decomposition; fitted over the linear block range.",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "512":  5085.673587786128,
+                                                                                                                   "1024":  12362.086611769584,
+                                                                                                                   "2048":  26914.912659736496,
+                                                                                                                   "4096":  56020.56475567032
+                                                                                                               }
+                                                                },
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  17302,
+                                                                                                                   "512":  34434,
+                                                                                                                   "1024":  60525,
+                                                                                                                   "2048":  82025
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                }
+                                                    },
+                                            "or":  {
+                                                       "i32":  {
+                                                                   "operation_startup_system_cycles":  0,
+                                                                   "logical_elements_per_system_cycle":  0,
+                                                                   "body_system_cycles_by_logical_elements":  {
+                                                                                                                  "256":  17316,
+                                                                                                                  "512":  33429,
+                                                                                                                  "1024":  60296,
+                                                                                                                  "2048":  81149
+                                                                                                              },
+                                                                   "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                   "confidence":  "measured"
+                                                               },
+                                                       "i64":  {
+                                                                   "logical_elements_per_system_cycle":  0.07057044,
+                                                                   "operation_startup_system_cycles":  3120.5,
+                                                                   "result_dependency_system_cycles":  470,
+                                                                   "unknown_contention_multiplier":  1,
+                                                                   "source":  "Bitwise loaded_index atomic sweep on Ascend950PR, 56 programs. and/or/xor lower to the locked read-modify-write decomposition; fitted over the linear block range.",
+                                                                   "confidence":  "medium",
+                                                                   "body_system_cycles_by_logical_elements":  {
+                                                                                                                  "512":  5064.422923566903,
+                                                                                                                  "1024":  12319.585283331133,
+                                                                                                                  "2048":  26829.910002859593,
+                                                                                                                  "4096":  55850.55944191651
+                                                                                                              }
+                                                               }
+                                                   },
+                                            "xor":  {
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  16919,
+                                                                                                                   "512":  34087,
+                                                                                                                   "1024":  61176,
+                                                                                                                   "2048":  79962
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "i64":  {
+                                                                    "logical_elements_per_system_cycle":  0.06942522,
+                                                                    "operation_startup_system_cycles":  2566.0,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "Bitwise loaded_index atomic sweep on Ascend950PR, 56 programs. and/or/xor lower to the locked read-modify-write decomposition; fitted over the linear block range.",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "512":  5184.1021559503115,
+                                                                                                                   "1024":  12558.943748097949,
+                                                                                                                   "2048":  27308.626932393225,
+                                                                                                                   "4096":  56807.99330098378
+                                                                                                               }
+                                                                }
+                                                    },
+                                            "fadd":  {
+                                                         "f32":  {
+                                                                     "operation_startup_system_cycles":  0,
+                                                                     "logical_elements_per_system_cycle":  0,
+                                                                     "body_system_cycles_by_logical_elements":  {
+                                                                                                                    "256":  814,
+                                                                                                                    "512":  1214,
+                                                                                                                    "1024":  2033,
+                                                                                                                    "2048":  4908
+                                                                                                                },
+                                                                     "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                     "confidence":  "measured"
+                                                                 },
+                                                         "f16":  {
+                                                                     "logical_elements_per_system_cycle":  0.068571,
+                                                                     "operation_startup_system_cycles":  4241,
+                                                                     "result_dependency_system_cycles":  470,
+                                                                     "unknown_contention_multiplier":  1,
+                                                                     "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line, 512 to 4096 elements per program. Startup and rate are a two-parameter minimax fit of the measured minimum against max(kernel boundary, startup + loads + elements/rate).",
+                                                                     "confidence":  "medium",
+                                                                     "body_system_cycles_by_logical_elements":  {
+                                                                                                                    "512":  5275.973897427675,
+                                                                                                                    "1024":  12742.687231052678,
+                                                                                                                    "2048":  27676.113898302683,
+                                                                                                                    "4096":  57542.96723280269
+                                                                                                                }
+                                                                 },
+                                                         "bf16":  {
+                                                                      "logical_elements_per_system_cycle":  0.066541,
+                                                                      "operation_startup_system_cycles":  3925,
+                                                                      "result_dependency_system_cycles":  470,
+                                                                      "unknown_contention_multiplier":  1,
+                                                                      "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line, 512 to 4096 elements per program. Startup and rate are a two-parameter minimax fit of the measured minimum against max(kernel boundary, startup + loads + elements/rate).",
+                                                                      "confidence":  "medium",
+                                                                      "body_system_cycles_by_logical_elements":  {
+                                                                                                                     "512":  5503.764704107147,
+                                                                                                                     "1024":  13198.26884441162,
+                                                                                                                     "2048":  28587.277125020566,
+                                                                                                                     "4096":  59365.29368623846
+                                                                                                                 }
+                                                                  }
+                                                     },
+                                            "add":  {
+                                                        "i64":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  6825,
+                                                                                                                   "512":  16463,
+                                                                                                                   "1024":  34075,
+                                                                                                                   "2048":  53872
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  793,
+                                                                                                                   "512":  1124,
+                                                                                                                   "1024":  1869,
+                                                                                                                   "2048":  5149
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "f32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  814,
+                                                                                                                   "512":  1214,
+                                                                                                                   "1024":  2033,
+                                                                                                                   "2048":  4908
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                }
+                                                    },
+                                            "max":  {
+                                                        "f32":  {
+                                                                    "logical_elements_per_system_cycle":  0.175,
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line. Includes the two-backend factor of two removed by the float min/max pair fusion.",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "1024":  4314.96,
+                                                                                                                   "2048":  11670.651,
+                                                                                                                   "4096":  24542.782
+                                                                                                               }
+                                                                },
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  918,
+                                                                                                                   "512":  1126,
+                                                                                                                   "1024":  2017,
+                                                                                                                   "2048":  5310
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "i64":  {
+                                                                    "logical_elements_per_system_cycle":  0.089549,
+                                                                    "operation_startup_system_cycles":  3519,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line, 512 to 4096 elements per program. Startup and rate are a two-parameter minimax fit of the measured minimum against max(kernel boundary, startup + loads + elements/rate).",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "512":  3526.8006815035965,
+                                                                                                                   "1024":  9244.34079920452,
+                                                                                                                   "2048":  20679.421034606366,
+                                                                                                                   "4096":  43549.58150541006
+                                                                                                               }
+                                                                }
+                                                    },
+                                            "min":  {
+                                                        "f32":  {
+                                                                    "logical_elements_per_system_cycle":  0.175,
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line. Includes the two-backend factor of two removed by the float min/max pair fusion.",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "1024":  4314.96,
+                                                                                                                   "2048":  11670.651,
+                                                                                                                   "4096":  24542.782
+                                                                                                               }
+                                                                },
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  875,
+                                                                                                                   "512":  1118,
+                                                                                                                   "1024":  2080,
+                                                                                                                   "2048":  5238
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "i64":  {
+                                                                    "logical_elements_per_system_cycle":  0.090902,
+                                                                    "operation_startup_system_cycles":  3639,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line, 512 to 4096 elements per program. Startup and rate are a two-parameter minimax fit of the measured minimum against max(kernel boundary, startup + loads + elements/rate).",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "512":  3441.699894070434,
+                                                                                                                   "1024":  9074.139224338194,
+                                                                                                                   "2048":  20339.017884873716,
+                                                                                                                   "4096":  42868.77520594476
+                                                                                                               }
+                                                                }
+                                                    },
+                                            "cas":  {
+                                                        "f32":  {
+                                                                    "logical_elements_per_system_cycle":  0.0844,
+                                                                    "operation_startup_system_cycles":  1800,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line. Slope of the measured minimum against the route work; startup is the linear intercept the operation carries on top of the kernel boundary.",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "1024":  11546.152,
+                                                                                                                   "2048":  24136.535,
+                                                                                                                   "4096":  52091.801
+                                                                                                               }
+                                                                },
+                                                        "i64":  {
+                                                                    "logical_elements_per_system_cycle":  0.088872,
+                                                                    "operation_startup_system_cycles":  3609,
+                                                                    "result_dependency_system_cycles":  470,
+                                                                    "unknown_contention_multiplier":  1,
+                                                                    "source":  "End-to-end scatter-atomic sweep on Ascend950PR, 56 AIV, one element per 128 B line, 512 to 4096 elements per program. Startup and rate are a two-parameter minimax fit of the measured minimum against max(kernel boundary, startup + loads + elements/rate).",
+                                                                    "confidence":  "medium",
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "512":  3570.355171778188,
+                                                                                                                   "1024":  9331.449779753702,
+                                                                                                                   "2048":  20853.638995704732,
+                                                                                                                   "4096":  43898.01742760679
+                                                                                                               }
+                                                                },
+                                                        "i32":  {
+                                                                    "operation_startup_system_cycles":  0,
+                                                                    "logical_elements_per_system_cycle":  0,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "256":  10055,
+                                                                                                                   "512":  23882,
+                                                                                                                   "1024":  46309,
+                                                                                                                   "2048":  73641
+                                                                                                               },
+                                                                    "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                    "confidence":  "measured"
+                                                                },
+                                                        "i16":  {
+                                                                    "operation_startup_system_cycles":  1300,
+                                                                    "logical_elements_per_system_cycle":  19.153,
+                                                                    "body_system_cycles_by_logical_elements":  {
+                                                                                                                   "28672":  2797
+                                                                                                               },
+                                                                    "source":  "measured_20261204 single point (i16 cas)",
+                                                                    "confidence":  "low",
+                                                                    "per_elem_ns":  0.0522
+                                                                }
+                                                    },
+                                            "exch":  {
+                                                         "i32":  {
+                                                                     "operation_startup_system_cycles":  0,
+                                                                     "logical_elements_per_system_cycle":  0,
+                                                                     "body_system_cycles_by_logical_elements":  {
+                                                                                                                    "256":  10186,
+                                                                                                                    "512":  23788,
+                                                                                                                    "1024":  44710,
+                                                                                                                    "2048":  69158
+                                                                                                                },
+                                                                     "source":  "per-program block body (meas-1.3us)*1000, refP=56",
+                                                                     "confidence":  "measured"
+                                                                 }
+                                                     }
+                                        },
+                       "result_used":  {
+                                           "add.i32.loaded_index.result_used":  {
+                                                                                    "logical_elements_per_system_cycle":  0.18973,
+                                                                                    "operation_startup_system_cycles":  3390.0,
+                                                                                    "result_dependency_system_cycles":  0,
+                                                                                    "unknown_contention_multiplier":  1,
+                                                                                    "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                    "confidence":  "medium"
+                                                                                },
+                                           "fadd.f32.loaded_index.result_used":  {
+                                                                                     "logical_elements_per_system_cycle":  0.18973,
+                                                                                     "operation_startup_system_cycles":  3390.0,
+                                                                                     "result_dependency_system_cycles":  0,
+                                                                                     "unknown_contention_multiplier":  1,
+                                                                                     "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                     "confidence":  "medium"
+                                                                                 },
+                                           "max.i32.loaded_index.result_used":  {
+                                                                                    "logical_elements_per_system_cycle":  0.18973,
+                                                                                    "operation_startup_system_cycles":  3390.0,
+                                                                                    "result_dependency_system_cycles":  0,
+                                                                                    "unknown_contention_multiplier":  1,
+                                                                                    "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                    "confidence":  "medium"
+                                                                                },
+                                           "max.f32.loaded_index.result_used":  {
+                                                                                    "logical_elements_per_system_cycle":  0.18973,
+                                                                                    "operation_startup_system_cycles":  3390.0,
+                                                                                    "result_dependency_system_cycles":  0,
+                                                                                    "unknown_contention_multiplier":  1,
+                                                                                    "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                    "confidence":  "medium"
+                                                                                },
+                                           "min.i32.loaded_index.result_used":  {
+                                                                                    "logical_elements_per_system_cycle":  0.18973,
+                                                                                    "operation_startup_system_cycles":  3390.0,
+                                                                                    "result_dependency_system_cycles":  0,
+                                                                                    "unknown_contention_multiplier":  1,
+                                                                                    "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                    "confidence":  "medium"
+                                                                                },
+                                           "min.f32.loaded_index.result_used":  {
+                                                                                    "logical_elements_per_system_cycle":  0.18973,
+                                                                                    "operation_startup_system_cycles":  3390.0,
+                                                                                    "result_dependency_system_cycles":  0,
+                                                                                    "unknown_contention_multiplier":  1,
+                                                                                    "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                    "confidence":  "medium"
+                                                                                },
+                                           "add.i32.contiguous.result_used":  {
+                                                                                  "logical_elements_per_system_cycle":  0.03194,
+                                                                                  "operation_startup_system_cycles":  0.0,
+                                                                                  "result_dependency_system_cycles":  0,
+                                                                                  "unknown_contention_multiplier":  1,
+                                                                                  "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                  "confidence":  "medium"
+                                                                              },
+                                           "fadd.f32.contiguous.result_used":  {
+                                                                                   "logical_elements_per_system_cycle":  0.03194,
+                                                                                   "operation_startup_system_cycles":  0.0,
+                                                                                   "result_dependency_system_cycles":  0,
+                                                                                   "unknown_contention_multiplier":  1,
+                                                                                   "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                   "confidence":  "medium"
+                                                                               },
+                                           "max.i32.contiguous.result_used":  {
+                                                                                  "logical_elements_per_system_cycle":  0.03194,
+                                                                                  "operation_startup_system_cycles":  0.0,
+                                                                                  "result_dependency_system_cycles":  0,
+                                                                                  "unknown_contention_multiplier":  1,
+                                                                                  "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                  "confidence":  "medium"
+                                                                              },
+                                           "max.f32.contiguous.result_used":  {
+                                                                                  "logical_elements_per_system_cycle":  0.03194,
+                                                                                  "operation_startup_system_cycles":  0.0,
+                                                                                  "result_dependency_system_cycles":  0,
+                                                                                  "unknown_contention_multiplier":  1,
+                                                                                  "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                  "confidence":  "medium"
+                                                                              },
+                                           "min.i32.contiguous.result_used":  {
+                                                                                  "logical_elements_per_system_cycle":  0.03194,
+                                                                                  "operation_startup_system_cycles":  0.0,
+                                                                                  "result_dependency_system_cycles":  0,
+                                                                                  "unknown_contention_multiplier":  1,
+                                                                                  "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                  "confidence":  "medium"
+                                                                              },
+                                           "min.f32.contiguous.result_used":  {
+                                                                                  "logical_elements_per_system_cycle":  0.03194,
+                                                                                  "operation_startup_system_cycles":  0.0,
+                                                                                  "result_dependency_system_cycles":  0,
+                                                                                  "unknown_contention_multiplier":  1,
+                                                                                  "source":  "Used-result delta: measured used minus unused atomic kernel on Ascend950PR; the read-back/critical-section cost of storing the returned old value.",
+                                                                                  "confidence":  "medium"
+                                                                              },
+                                           "and.i32.loaded_index":  {
+                                                                        "operation_startup_system_cycles":  0,
+                                                                        "logical_elements_per_system_cycle":  24.3902,
+                                                                        "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                   },
+                                                                        "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                        "per_elem_ns":  0.041
+                                                                    },
+                                           "add.i32.loaded_index":  {
+                                                                        "operation_startup_system_cycles":  0,
+                                                                        "logical_elements_per_system_cycle":  1.497,
+                                                                        "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                   },
+                                                                        "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                        "per_elem_ns":  0.668
+                                                                    },
+                                           "or.i32.loaded_index":  {
+                                                                       "operation_startup_system_cycles":  0,
+                                                                       "logical_elements_per_system_cycle":  32.2581,
+                                                                       "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                  },
+                                                                       "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                       "per_elem_ns":  0.031
+                                                                   },
+                                           "max.i32.loaded_index":  {
+                                                                        "operation_startup_system_cycles":  0,
+                                                                        "logical_elements_per_system_cycle":  1.6077,
+                                                                        "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                   },
+                                                                        "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                        "per_elem_ns":  0.622
+                                                                    },
+                                           "min.i32.loaded_index":  {
+                                                                        "operation_startup_system_cycles":  0,
+                                                                        "logical_elements_per_system_cycle":  1.5674,
+                                                                        "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                   },
+                                                                        "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                        "per_elem_ns":  0.638
+                                                                    },
+                                           "xor.i32.loaded_index":  {
+                                                                        "operation_startup_system_cycles":  0,
+                                                                        "logical_elements_per_system_cycle":  16.6667,
+                                                                        "body_system_cycles_by_logical_elements":  {
+
+                                                                                                                   },
+                                                                        "source":  "measured_20261204 resultUsed delta (per element)",
+                                                                        "per_elem_ns":  0.06
+                                                                    }
+                                       },
+                       "reference_program_count":  56
+                   },
+    "measured_20261204":  [
+                              {
+                                  "meas_us":  2.424,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  2.426,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "max",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  2.418,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "min",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  25.088,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "xchg",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  25.182,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "cas",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  35.734,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "and",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  34.729,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "or",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  35.387,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "xor",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  1.323,
+                                  "elements":  512,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  1,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  1.544,
+                                  "elements":  2048,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  4,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  1.64,
+                                  "elements":  8192,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  16,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  2.233,
+                                  "elements":  28672,
+                                  "mask":  "prefix",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  2.001,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "segmented"
+                              },
+                              {
+                                  "meas_us":  2.514,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "f32",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              },
+                              {
+                                  "meas_us":  17.763,
+                                  "elements":  28672,
+                                  "mask":  "none",
+                                  "dtype":  "i64",
+                                  "grid":  56,
+                                  "block":  512,
+                                  "op":  "add",
+                                  "address":  "discrete"
+                              }
+                          ],
+    "measured_meta":  {
+                          "caliber":  "torch_npu profiler kernel Duration us (discrete_guard caliber)",
+                          "block":  512,
+                          "grid":  "vc=56",
+                          "note":  "pure kernel time; scatter vs segmented vs prefix-mask; P sweep for add i32; i64 add much costlier; and/or/xor = software locked RMW"
+                      },
+    "measured_derived":  {
+                             "add.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.0392020089285714285714285714,
+                                             "logical_elements_per_system_cycle":  25.508896797153024911032028488,
+                                             "meas_us":  2.424,
+                                             "elements":  28672
+                                         },
+                             "max.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.0392717633928571428571428571,
+                                             "logical_elements_per_system_cycle":  25.463587921847246891651865037,
+                                             "meas_us":  2.426,
+                                             "elements":  28672
+                                         },
+                             "min.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.0389927455357142857142857143,
+                                             "logical_elements_per_system_cycle":  25.645796064400715563506261171,
+                                             "meas_us":  2.418,
+                                             "elements":  28672
+                                         },
+                             "xchg.i32":  {
+                                              "operation_startup_system_cycles":  1300,
+                                              "per_elem_ns":  0.8296595982142857142857142857,
+                                              "logical_elements_per_system_cycle":  1.2053136034975617958634605684,
+                                              "meas_us":  25.088,
+                                              "elements":  28672
+                                          },
+                             "cas.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.8329380580357142857142857143,
+                                             "logical_elements_per_system_cycle":  1.2005694665438405493677246462,
+                                             "meas_us":  25.182,
+                                             "elements":  28672
+                                         },
+                             "and.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  1.2009626116071428571428571429,
+                                             "logical_elements_per_system_cycle":  0.8326653888598478248243015624,
+                                             "meas_us":  35.734,
+                                             "elements":  28672
+                                         },
+                             "or.i32":  {
+                                            "operation_startup_system_cycles":  1300,
+                                            "per_elem_ns":  1.1659109933035714285714285714,
+                                            "logical_elements_per_system_cycle":  0.8576984055759968889287744174,
+                                            "meas_us":  34.729,
+                                            "elements":  28672
+                                        },
+                             "xor.i32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  1.1888602120535714285714285714,
+                                             "logical_elements_per_system_cycle":  0.8411417842579282424384662775,
+                                             "meas_us":  35.387,
+                                             "elements":  28672
+                                         },
+                             "add.f32":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.0423409598214285714285714286,
+                                             "logical_elements_per_system_cycle":  23.617792421746293245469522225,
+                                             "meas_us":  2.514,
+                                             "elements":  28672
+                                         },
+                             "add.i64":  {
+                                             "operation_startup_system_cycles":  1300,
+                                             "per_elem_ns":  0.5741838727678571428571428571,
+                                             "logical_elements_per_system_cycle":  1.7416023810970054060620786006,
+                                             "meas_us":  17.763,
+                                             "elements":  28672
+                                         }
+                         },
+    "resultuse_note":  "xchg/cas: resultUsed ~=0 (inherent old value); hardware add/max/min: large (~0.63-0.67 ns/elem); bitwise: small",
+    "dtype_support_note":  "i8: no atomic supported (upcast/legalized elsewhere). i16: only cas supported (width {16,32,64}); others unsupported.",
+    "body_key_note":  "per_elem_ind body is keyed by per-program block {256,512,1024,2048}; value=(meas_us-1.1us)*1000 cycles; launch~1.1us added by pipeline."
+}
