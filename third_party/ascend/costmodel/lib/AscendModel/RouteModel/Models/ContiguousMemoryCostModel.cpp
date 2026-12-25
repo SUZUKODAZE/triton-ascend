@@ -1435,10 +1435,6 @@ bool ContiguousMemoryCostModel::isStageEligible(
        existingResources.irregularPhysicalMaterialization > 0.0 ||
        existingResources.irregularTailMaterialization > 0.0))
     return false;
-  if (hasRank2PlusAccess &&
-      stage.costModelKind == StageCostModelKind::RowwiseReduction &&
-      stage.features.hasLoop)
-    return false;
   if (stage.costModelKind == StageCostModelKind::PrefixScan)
     return false;
   const bool hasStridedAccess = llvm::any_of(
@@ -1446,8 +1442,13 @@ bool ContiguousMemoryCostModel::isStageEligible(
         if (a.count <= 0.0 || a.shape.empty() || a.elementBits <= 0)
           return false;
         const auto lc = a.layoutClass();
-        return lc == StageMemoryAccess::LayoutClass::StridedShort ||
-               lc == StageMemoryAccess::LayoutClass::StridedWide;
+        if (lc == StageMemoryAccess::LayoutClass::StridedShort)
+          return true;
+        if (lc == StageMemoryAccess::LayoutClass::StridedWide)
+          return !(a.effectiveRank() >= 2 && a.hasUnitInnerStride() &&
+                   a.rowBytes() >= 128 &&
+                   (a.isRuntimeRowContiguous() || a.hasStaticLayout()));
+        return false;
       });
   if (hasStridedAccess)
     return false;
@@ -1475,6 +1476,10 @@ bool ContiguousMemoryCostModel::isAccessEligible(
   if (access.isFlatContiguous())
     return true;
   if (access.isRuntimeRowContiguous())
+    return true;
+  if (access.layoutClass() == StageMemoryAccess::LayoutClass::StridedWide &&
+      access.effectiveRank() >= 2 && access.hasUnitInnerStride() &&
+      access.rowBytes() >= 128 && access.hasStaticLayout())
     return true;
   return false;
 }
@@ -1526,7 +1531,7 @@ bool ContiguousMemoryCostModel::inferIsCold(int64_t workingSetBytes) {
   // working sets <= 64 MiB stay resident in Ascend 950PR's ~128 MiB L2 cache
   // (hot), while working sets > 64 MiB evict and stream from HBM (cold).
   constexpr int64_t kL2ResidentLimitBytes = 64LL * 1024 * 1024;
-  return workingSetBytes > kL2ResidentLimitBytes;
+  return workingSetBytes >= kL2ResidentLimitBytes;
 }
 
 ContiguousMemoryCostModel::EvalResult

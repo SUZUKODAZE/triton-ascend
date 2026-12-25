@@ -107,7 +107,7 @@
     },
     "simd.f32.div.throughput": {
       "description": "Effective source-level FP32 SIMD divide throughput on one AIV.",
-      "value": 0.471222306,
+      "value": 0.722,
       "unit": "vector_instruction/system_cycle",
       "cycle_domain": "SYS_CNT",
       "scope": "single_aiv_runtime_loop_ilp4_or_more_effective_source_vdiv",
@@ -137,7 +137,7 @@
     },
     "simd.f32.exp.throughput": {
       "description": "Effective source-level FP32 SIMD exponential throughput on one AIV; the intrinsic has a large fixed body so only the compile-time-specialized single-operation slope is claimed.",
-      "value": 0.473372781,
+      "value": 0.665,
       "unit": "vector_instruction/system_cycle",
       "cycle_domain": "SYS_CNT",
       "scope": "single_aiv_special_function_source_operation",
@@ -747,7 +747,7 @@
     },
     "simt.f32.div.throughput.warps_1": {
       "description": "Measured aggregate SIMT source-operation throughput at the stated launched warp count.",
-      "value": 7.968484023,
+      "value": 2.2,
       "unit": "scalar_op/system_cycle",
       "cycle_domain": "SYS_CNT",
       "scope": "single_aiv_1_warps_8_independent_chains_per_thread",
@@ -927,7 +927,7 @@
     },
     "simt.f32.exp.throughput.warps_1": {
       "description": "Measured aggregate SIMT source-operation throughput at the stated launched warp count.",
-      "value": 25.6,
+      "value": 2.1,
       "unit": "scalar_op/system_cycle",
       "cycle_domain": "SYS_CNT",
       "scope": "single_aiv_1_warps_8_independent_chains_per_thread",

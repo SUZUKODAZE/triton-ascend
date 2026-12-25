@@ -121,9 +121,7 @@ double computeSimtRecurrenceSpillFloor(const StageWorkload &work,
                                  profile.spillTransactionsPerCycle,
                                  std::max<int64_t>(1, profile.activeWarpCount))
           : profile.spillTransactionsPerCycle;
-  const double nestedMultiplier =
-      std::max(1.0, std::floor(work.loopBackedges - 1.0e-6));
-  const double pressureFloor = nestedMultiplier * peakExcess / spillRate *
+  const double pressureFloor = peakExcess / spillRate *
                                profile.spillTransactionCoverage;
   return std::max(0.0, pressureFloor - alreadyOwned);
 }

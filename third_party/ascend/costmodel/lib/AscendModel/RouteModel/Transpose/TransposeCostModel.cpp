@@ -107,8 +107,10 @@ evaluateTransposeWorkload(const TransposeWorkload &workload,
   }
 
   result.pricingMode = TransposePricingMode::LegacyMaterializedFallback;
-  const int64_t fallbackElements = workload.legacyFallbackWorkElements();
-  result.issueWorkElements = static_cast<double>(fallbackElements);
+  const bool simd = (mode == StageMode::SIMD);
+  const int64_t pricedElements =
+      simd ? workload.legacyFallbackWorkElements() : workload.logicalElements;
+  result.issueWorkElements = static_cast<double>(pricedElements);
   result.triggersGridStrideStartup = (workload.count > 0.0);
 
   auto found = modeProfile.operationRates.find("layout.transpose");
@@ -118,12 +120,11 @@ evaluateTransposeWorkload(const TransposeWorkload &workload,
 
   result.hasPricingRate = true;
   const StageOperationRate &rate = found->second;
-  const bool simd = (mode == StageMode::SIMD);
   const double workUnits =
-      simd ? std::ceil(static_cast<double>(fallbackElements) /
+      simd ? std::ceil(static_cast<double>(pricedElements) /
                        static_cast<double>(modeProfile.vectorWidth))
-           : static_cast<double>(fallbackElements);
-  if (fallbackElements >= rate.minimumStartupElements)
+           : static_cast<double>(pricedElements);
+  if (pricedElements >= rate.minimumStartupElements)
     result.operationCompletionCycles = workload.count * rate.startupCycles;
   result.tTransposeSystemCycles =
       workload.count * std::max(0.0, workUnits - rate.freeWorkUnits) /

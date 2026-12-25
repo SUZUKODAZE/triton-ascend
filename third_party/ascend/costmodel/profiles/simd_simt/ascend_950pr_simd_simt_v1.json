@@ -148,7 +148,7 @@
         "evidence": "bench_simd_memory_groups.py covers contiguous 1/2/3/4-stream loads and 19/37 iteration controls. The two-load iteration rate also predicts the measured 110–130 ns increase between one and two full AutoBlockify iterations in exact-binary SIMD FP32 vector-add runs on 56 parents. Exact stride-16 compaction replays with two parents leave a 229–253 cycle block residual without startup. The 230-cycle strided startup passes task-only holdouts with one and two parents."
       },
       "independent_loop_composition_completion": {
-        "exp_div_pair_system_cycles_per_element": 0.024,
+        "exp_div_pair_system_cycles_per_element": 0.0,
         "predicate_select_system_cycles_per_element": 0.028,
         "evidence": "Independent-loop controls price composition beyond standalone op rates. Predicate/select was recalibrated on Ascend950PR with the same two-load, one-store FP32 binary and eight iterations of 1024 elements per parent. Two independent 36-task CANN block-profile groups imply 0.02810 and 0.02773 SYS_CNT cycles per element. The resulting 2.014 us estimate is within 5% of both task-only medians (1.919 and 1.925 us)."
       },
@@ -977,8 +977,10 @@
         }
       },
       "layout.transpose": {
-        "description": "Conservative SIMT fallback for transpose exchange workload.",
-        "throughput_scalar_ops_per_system_cycle": 50.8
+        "description": "Calibrated Ascend950PR SIMT shared-memory transpose exchange (STS + 2xBAR + LDS), linear in logical elements.",
+        "throughput_scalar_ops_per_system_cycle": 8.0,
+        "startup_system_cycles": 185.0,
+        "minimum_startup_elements": 1
       },
       "histogram.i32": {
         "description": "Completion-inclusive local-SIMT i32 histogram curve refreshed with the clean TA c3f4182c20a0 and NPUIR 03c14949b065 toolchain. Repository-native 8192-row sweeps cover 64/128/256 bins and uniform/single-bin/radix inputs; the 133.173278-cycle startup is the median structural residual across those nine points. The knee at 128 work units is the four-warp lane capacity, and the fixed local-scope envelope is already present in the observed semantic completion.",

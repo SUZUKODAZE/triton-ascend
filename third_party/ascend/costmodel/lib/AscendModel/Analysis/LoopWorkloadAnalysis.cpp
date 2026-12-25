@@ -67,16 +67,80 @@ static std::optional<int64_t> launchBoundInteger(Value value) {
   return attr.getValue().sextOrTrunc(64).getSExtValue();
 }
 
-static std::optional<int64_t> integerConstant(Value value) {
+static std::optional<int64_t> integerConstant(Value value, unsigned depth = 0) {
+  if (!value || depth > 16)
+    return std::nullopt;
   if (auto bound = launchBoundInteger(value))
     return bound;
   Operation *definition = value.getDefiningOp();
-  if (!definition || definition->getName().getStringRef() != "arith.constant")
+  if (!definition)
     return std::nullopt;
-  auto attr = definition->getAttrOfType<IntegerAttr>("value");
-  if (!attr || attr.getValue().getBitWidth() > 64)
+  const llvm::StringRef name = definition->getName().getStringRef();
+  if (name == "arith.constant") {
+    auto attr = definition->getAttrOfType<IntegerAttr>("value");
+    if (!attr || attr.getValue().getBitWidth() > 64)
+      return std::nullopt;
+    return attr.getValue().getSExtValue();
+  }
+  if ((name == "arith.index_cast" || name == "arith.index_castui" ||
+       name == "arith.extsi" || name == "arith.extui" ||
+       name == "arith.trunci") &&
+      definition->getNumOperands() == 1) {
+    return integerConstant(definition->getOperand(0), depth + 1);
+  }
+  if (definition->getNumOperands() != 2)
     return std::nullopt;
-  return attr.getValue().getSExtValue();
+  const auto lhs = integerConstant(definition->getOperand(0), depth + 1);
+  const auto rhs = integerConstant(definition->getOperand(1), depth + 1);
+  if (!lhs || !rhs)
+    return std::nullopt;
+  const __int128 a = *lhs;
+  const __int128 b = *rhs;
+  auto clamp64 = [](__int128 v) -> std::optional<int64_t> {
+    if (v < std::numeric_limits<int64_t>::min() ||
+        v > std::numeric_limits<int64_t>::max())
+      return std::nullopt;
+    return static_cast<int64_t>(v);
+  };
+  if (name == "arith.addi")
+    return clamp64(a + b);
+  if (name == "arith.subi")
+    return clamp64(a - b);
+  if (name == "arith.muli")
+    return clamp64(a * b);
+  if (name == "arith.divsi")
+    return b == 0 ? std::nullopt : clamp64(a / b);
+  if (name == "arith.divui")
+    return (b <= 0 || a < 0) ? std::nullopt : clamp64(a / b);
+  if (name == "arith.ceildivsi") {
+    if (b <= 0)
+      return std::nullopt;
+    return clamp64(a >= 0 ? (a + b - 1) / b : a / b);
+  }
+  if (name == "arith.ceildivui") {
+    if (b <= 0 || a < 0)
+      return std::nullopt;
+    return clamp64((a + b - 1) / b);
+  }
+  if (name == "arith.remsi")
+    return b == 0 ? std::nullopt : clamp64(a % b);
+  if (name == "arith.remui")
+    return (b <= 0 || a < 0) ? std::nullopt : clamp64(a % b);
+  if (name == "arith.minsi")
+    return std::min(*lhs, *rhs);
+  if (name == "arith.maxsi")
+    return std::max(*lhs, *rhs);
+  if (name == "arith.minui")
+    return (a < 0 || b < 0) ? std::nullopt : std::optional<int64_t>(std::min(*lhs, *rhs));
+  if (name == "arith.maxui")
+    return (a < 0 || b < 0) ? std::nullopt : std::optional<int64_t>(std::max(*lhs, *rhs));
+  if (name == "arith.shli" && b >= 0 && b < 63)
+    return clamp64(a << b);
+  if (name == "arith.shrsi" && b >= 0 && b < 63)
+    return clamp64(a >> b);
+  if (name == "arith.shrui" && a >= 0 && b >= 0 && b < 63)
+    return clamp64(a >> b);
+  return std::nullopt;
 }
 
 // A signed minimum supplies a proven upper bound even when its other operand
@@ -152,9 +216,23 @@ gridStrideTripCount(Operation *loop, int64_t logicalProgramCountHint) {
   if (!dependsOnProgramQuery(loop->getOperand(0), "tt.get_program_id") ||
       !dependsOnProgramQuery(loop->getOperand(2), "tt.get_num_programs"))
     return std::nullopt;
+  int64_t stepScale = 1;
+  if (Operation *stepDef = stripIntegerCastDefinition(loop->getOperand(2))) {
+    if (stepDef->getName().getStringRef() == "arith.muli" &&
+        stepDef->getNumOperands() == 2) {
+      if (dependsOnProgramQuery(stepDef->getOperand(0), "tt.get_num_programs")) {
+        if (auto c = integerConstant(stepDef->getOperand(1)); c && *c > 0)
+          stepScale = *c;
+      } else if (dependsOnProgramQuery(stepDef->getOperand(1), "tt.get_num_programs")) {
+        if (auto c = integerConstant(stepDef->getOperand(0)); c && *c > 0)
+          stepScale = *c;
+      }
+    }
+  }
   const uint64_t extent = static_cast<uint64_t>(*upper);
-  const uint64_t programs = static_cast<uint64_t>(logicalProgramCountHint);
-  return static_cast<int64_t>(extent / programs + (extent % programs != 0));
+  const uint64_t stride =
+      static_cast<uint64_t>(logicalProgramCountHint) * static_cast<uint64_t>(stepScale);
+  return static_cast<int64_t>(extent / stride + (extent % stride != 0));
 }
 
 static std::optional<int64_t> tripCountFromBounds(int64_t lower, int64_t upper,

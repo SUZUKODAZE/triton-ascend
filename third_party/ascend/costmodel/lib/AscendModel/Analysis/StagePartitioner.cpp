@@ -3148,7 +3148,8 @@ static void accumulateDynamicOperationTree(
     const StageMemoryPatternAnalysis *memoryPatterns = nullptr,
     ComplementaryLoadContext *complementaryLoads = nullptr,
     const llvm::DenseSet<Operation *> *disallowedCubeTransposes = nullptr,
-    SimtAxisInfoAnalyzer *axisAnalyzer = nullptr) {
+    SimtAxisInfoAnalyzer *axisAnalyzer = nullptr,
+    bool isStageRoot = true) {
   if (!operation)
     return;
   std::optional<SimtAxisInfoAnalyzer> localAxisAnalyzer;
@@ -3167,7 +3168,8 @@ static void accumulateDynamicOperationTree(
       accumulateDynamicOperationTree(
           loops, operation, contribution, multiplicity, fallbackLoopTripCount,
           ignored, logicalProgramCountHint, mappedTensor, false, nullptr,
-          memoryPatterns, nullptr, disallowedCubeTransposes, axisAnalyzer);
+          memoryPatterns, nullptr, disallowedCubeTransposes, axisAnalyzer,
+          /*isStageRoot=*/false);
       reductions->push_back(std::move(contribution));
     }
   }
@@ -3203,7 +3205,7 @@ static void accumulateDynamicOperationTree(
               loops, &nested, regionWork, 1.0, fallbackLoopTripCount, estimates,
               logicalProgramCountHint, mappedTensor, skipReductionBodies,
               nullptr, memoryPatterns, nullptr, disallowedCubeTransposes,
-              axisAnalyzer);
+              axisAnalyzer, /*isStageRoot=*/false);
     local.prefixScanCombineWorkloads.emplace(
         local.prefixScanCounts.begin()->first, std::move(regionWork));
   }
@@ -3214,8 +3216,10 @@ static void accumulateDynamicOperationTree(
   if (schedulingLoop || hasScanRegion)
     return;
   // A split loop shell owns only control and carried-state overhead; its body
-  // operations are separate roots and must not be double-counted.
-  if (loops.shouldSplitLoopBodyIntoStages(operation))
+  // operations are separate roots and must not be double-counted.  Only stop
+  // when `operation` itself is the split root; nested loops inside an unsplit
+  // outer loop were NOT split into separate stages and must be accumulated.
+  if (isStageRoot && loops.shouldSplitLoopBodyIntoStages(operation))
     return;
   if (trips == 0)
     return;
@@ -3230,7 +3234,7 @@ static void accumulateDynamicOperationTree(
             loops, &nested, work, childMultiplicity, fallbackLoopTripCount,
             estimates, logicalProgramCountHint, childMappedTensor,
             skipReductionBodies, reductions, memoryPatterns, complementaryLoads,
-            disallowedCubeTransposes, axisAnalyzer);
+            disallowedCubeTransposes, axisAnalyzer, /*isStageRoot=*/false);
 }
 
 static int64_t countAlgorithmLoops(const LogicalStage &stage) {
@@ -3869,15 +3873,26 @@ static int64_t semanticRootIterationCount(PartitionLoops &loops,
         getLoopTripCount(loops, root, 1, nullptr, logicalProgramCountHint));
   if (enclosingIterations == 0)
     return 0;
-  int64_t iterations = 1;
-  root->walk([&](Operation *operation) {
-    if (!operation->hasAttr("ta.auto_blockify_v1.loop"))
-      iterations =
-          std::max(iterations, getLoopTripCount(loops, operation, 1, nullptr,
-                                                logicalProgramCountHint));
-  });
+  std::function<int64_t(Operation *)> nestedLoopIterations =
+      [&](Operation *op) -> int64_t {
+    if (!op || op->hasAttr("ta.auto_blockify_v1.loop"))
+      return 1;
+    int64_t maxChild = 1;
+    for (Region &region : op->getRegions())
+      for (Block &block : region)
+        for (Operation &nested : block.getOperations())
+          maxChild = std::max(maxChild, nestedLoopIterations(&nested));
+    const llvm::StringRef opName = op->getName().getStringRef();
+    if (opName == "scf.for" || opName == "scf.while") {
+      const int64_t selfTrips =
+          getLoopTripCount(loops, op, 1, nullptr, logicalProgramCountHint);
+      return multiplyTripCounts(selfTrips, maxChild);
+    }
+    return maxChild;
+  };
+  const int64_t iterations = nestedLoopIterations(root);
   // Exposed body roots inherit their enclosing split loops' trip counts.
-  return std::max(iterations, enclosingIterations);
+  return multiplyTripCounts(enclosingIterations, iterations);
 }
 
 static bool hasOrderedStageBoundary(Operation *root) {
